@@ -1,62 +1,31 @@
 # Adaptive Multi-Agent Orchestration for Cost-Efficient LLM Systems
 
-Throwing the biggest model at every task gets expensive fast. I built this project to explore a more practical approach: choose a suitable model, check its answer, and escalate when another call is worth the cost.
+Run a workflow over a set of model endpoints, validate each response, and try another model when an answer fails. Each task declares what it depends on. The engine passes those outputs downstream and records calls, retries, and spend against the workflow budget.
 
-The system coordinates agent workflows across model providers, passes relevant context between tasks, and tracks spending throughout execution. The idea is simple: make every extra call earn its keep.
+## Offline routing comparison
 
-[Full case study](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/CASE_STUDY.md) · [Results](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/results/offline/RESULTS.md) · [Setup](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/docs/USAGE.md)
+The test set contains 300 synthetic extraction, arithmetic, and reasoning tasks. Model outputs and prices are scripted, and responses are checked against known answers. The engine also supports live endpoints, but the results below are from offline replay.
 
-## What it does
+| Policy | Exact matches | Model calls | Modeled cost |
+| --- | ---: | ---: | ---: |
+| Always small | 157 / 300 | 300 | 0.0017965 |
+| Always large | 291 / 300 | 300 | 0.0269475 |
+| Cheap-first cascade | 299 / 300 | 474 | 0.0083838 |
+| Calibrated routing | 299 / 300 | 322 | 0.0137054 |
 
-- Routes tasks using fixed-model, cheap-first, or calibrated routing policies.
-- Coordinates agent roles through explicit task dependencies.
-- Validates responses before accepting them and escalates rejected answers.
-- Passes dependency evidence instead of replaying the entire workflow history.
-- Tracks token costs, checks budgets, and handles retries and uncertain billing.
-- Connects to compatible hosted APIs or self-hosted inference endpoints.
+Calibrated routing spent 49.14% less than always-large in the replay. The cheap-first cascade reached the same number of exact matches at a lower modeled cost, with 152 more calls. In a separate 12-task workflow, passing only direct dependencies reduced transmitted context from 80,765 to 12,230 characters.
 
-The Python engine, tests, and numerical experiments use the standard library. Matplotlib is needed only to regenerate the chart.
+## Run the experiments
 
-## Results so far
+Requires Python 3.11+. From the repository root:
 
-Across 300 held-out synthetic tasks, calibrated routing achieved **99.67% exact-match success** with **49.14% lower modeled inference cost** than the always-large baseline.
-
-| Policy              | Exact-match success | Calls | Simulated cost units |
-| ------------------- | ------------------: | ----: | -------------------: |
-| Always small        |              52.33% |   300 |            0.0017965 |
-| Always large        |              97.00% |   300 |            0.0269475 |
-| Cheap-first cascade |              99.67% |   474 |            0.0083838 |
-| Calibrated routing  |              99.67% |   322 |            0.0137054 |
-
-Calibrated routing used **49.14% less simulated cost** than always-large. Cheap-first was cheaper still, but needed more calls and had higher modeled tail latency. No free lunch—the right policy depends on what you’re optimizing.
-
-A separate 12-task handoff experiment reduced transmitted context characters by **84.86%** through direct-dependency selection. The repository also includes **36 passing software tests**.
-
-[See the full results, assumptions, and ablations](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/results/offline/RESULTS.md).
-
-## Run it locally
-
-Requires Python 3.11+.
-
-```bash
-git clone https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems.git
-cd Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems
-
+```sh
 python -m unittest discover -s tests -v
 python -m evaluation.run
 python -m evaluation.context_study
 python -m evaluation.sensitivity
 ```
 
-These experiments run offline without API credentials. For real endpoints, follow the [configuration and live evaluation instructions](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/docs/USAGE.md).
+These commands use the standard library. Matplotlib is used to regenerate the chart. See the [usage guide](docs/USAGE.md) to configure the engine for a live endpoint.
 
-## Dig deeper
-
-- [Case study](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/CASE_STUDY.md): the problem, design decisions, findings, and limitations.
-- [Architecture](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/docs/ARCHITECTURE.md): execution flow, interfaces, and failure handling.
-- [Evaluation protocol](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/docs/EVALUATION.md): fixture construction, baselines, and measurement boundaries.
-- [Raw traces](https://github.com/ram-wasankar/Adaptive-Multi-Agent-Orchestration-for-Cost-Efficient-LLM-Systems/blob/main/results/offline/traces.jsonl): inspect individual routing decisions and attempts.
-
-## What’s next
-
-Measure actual models on representative workloads, account for hosting and verification costs, and test how routing behaves when the workload changes. The implementation is here; real-world performance claims need real-world runs.
+The [case study](CASE_STUDY.md) explains the design and tradeoffs. The [evaluation protocol](docs/EVALUATION.md) describes how the fixtures were made, and the [results](results/offline/RESULTS.md) include the full comparison and ablations. Follow an individual task through the [raw traces](results/offline/traces.jsonl).
