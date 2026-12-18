@@ -171,6 +171,11 @@ class GraphAndRoutingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             CalibratedRouter({"test": {"small": (10, 2)}}, "large")
 
+    def test_exact_match_ignores_only_surrounding_whitespace(self):
+        validator = exact_match("yes")
+        self.assertTrue(validator("  yes\n").passed)
+        self.assertFalse(validator("YES").passed)
+
     def test_validator_captures_required_keys(self):
         required = ["answer"]
         validator = json_keys(required)
