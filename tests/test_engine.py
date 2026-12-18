@@ -165,6 +165,12 @@ class GraphAndRoutingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             CalibratedRouter({"test": {"small": (10, 2)}}, "large")
 
+    def test_validator_captures_required_keys(self):
+        required = ["answer"]
+        validator = json_keys(required)
+        required.append("extra")
+        self.assertTrue(validator('{"answer":"yes"}').passed)
+
     def test_shape_validation_is_not_semantic_validation(self):
         validator = json_keys(["answer"])
         self.assertTrue(validator('{"answer":"wrong"}').passed)
