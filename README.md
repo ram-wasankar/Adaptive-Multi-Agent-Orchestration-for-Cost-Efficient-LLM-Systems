@@ -26,6 +26,6 @@ python -m evaluation.context_study
 python -m evaluation.sensitivity
 ```
 
-These commands use the standard library. Matplotlib is used to regenerate the chart. See the [usage guide](docs/USAGE.md) to configure the engine for a live endpoint.
+These commands use the standard library and do not call live model endpoints. To regenerate the chart and Markdown report, install Matplotlib as described in the usage guide and run `python -m evaluation.report`. See the [usage guide](docs/USAGE.md) to configure the engine for a live endpoint.
 
 The [case study](CASE_STUDY.md) explains the design and tradeoffs. The [evaluation protocol](docs/EVALUATION.md) describes how the fixtures were made, and the [results](results/offline/RESULTS.md) include the full comparison and ablations. Follow an individual task through the [raw traces](results/offline/traces.jsonl).
