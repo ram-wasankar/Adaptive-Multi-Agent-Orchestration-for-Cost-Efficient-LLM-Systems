@@ -12,6 +12,8 @@ def exact_match(expected: str):
 
 def json_keys(required: list[str]):
     """Checks output shape only. It does not establish factual correctness."""
+    required = tuple(required)
+
     def check(text: str) -> Verdict:
         try:
             value = json.loads(text)
