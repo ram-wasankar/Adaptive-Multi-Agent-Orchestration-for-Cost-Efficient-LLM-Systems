@@ -146,6 +146,12 @@ class GraphAndRoutingTests(unittest.TestCase):
         self.assertIn("relevant", str(messages))
         self.assertNotIn("PRIVATE", str(messages))
 
+    def test_full_history_includes_unrelated_artifact(self):
+        messages, _ = build_messages(task("child", ("one",)),
+                                     {"one": "relevant", "other": "earlier"}, 1000,
+                                     full_history=True)
+        self.assertIn("earlier", messages[1]["content"])
+
     def test_calibrated_router_selects_cheapest_eligible(self):
         router = CalibratedRouter({"test": {"small": (98, 100), "large": (99, 100)}}, "large")
         self.assertEqual(router.order(task(), pool(), 100)[0].name, "small")
