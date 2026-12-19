@@ -82,6 +82,6 @@ python -m evaluation.live --config config.local.json --dataset examples/smoke_da
 
 The three-item smoke dataset tests connectivity and output formatting. It is not a sufficient research benchmark. The evaluator applies both a per-task limit and a run-level cap; uncertain billing or observed overrun stops further requests. Estimates and provider behavior mean the cap is not a guaranteed invoice ceiling.
 
-Run each baseline with its own configuration and a separate `--out` path. Keep the same held-out task set, models, rates, sampling settings, and grading rules. Log model versions, hardware, timestamps, and verifier costs separately. The evaluator's exit code indicates whether evaluation completed without billing uncertainty or overrun; inspect success metrics to assess answer quality.
+The evaluator writes to `results/live/evaluation.json` by default. Use a separate `--out` path for each baseline so later runs preserve earlier traces. The workflow CLI uses `--output` for its trace. Keep the same held-out task set, models, rates, sampling settings, and grading rules. Log model versions, hardware, timestamps, and verifier costs separately. The evaluator's exit code indicates whether evaluation completed without billing uncertainty or overrun; inspect success metrics to assess answer quality.
 
 Live traces and local configuration are excluded from version control by default. Review custom provider errors and validator reasons before sharing traces: custom integrations can put sensitive text into those fields.
