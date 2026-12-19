@@ -46,6 +46,8 @@ The entire graph is validated before requests begin. Stable topological ordering
 
 A router returns an ordered subset of configured models without duplicates. The executor checks combined estimated context and output allowance, then estimated affordability, before each call. Ranking and admission are separate: the first ranked model can be skipped. Responses that fail validation still consume reported cost. The first accepted answer becomes the task artifact.
 
+The calibrated router estimates success as `(wins + 1) / (observations + 2)` for each task family and model. It ranks the cheapest model that meets the reliability threshold first, or uses the configured fallback when none qualifies. It ranks the remaining models by estimated success, then estimated cost and name. For an unseen task family, it returns the fallback alone.
+
 After a parent fails, descendants are blocked. Independent tasks continue unless uncertain billing or an observed budget overrun has stopped the workflow. Evidence above the configured character cap fails explicitly. No silent artifact truncation occurs.
 
 | Task status | Meaning |
