@@ -12,7 +12,7 @@ Engineering case study · Reference implementation v0.1 · 26 October 2026
 
 A language-model workflow does not have a single notion of “best model.” A low-cost model can be sufficient for extraction but unreliable for a reasoning step. A stronger model can improve a response while adding cost and delay. Dividing work among agents also creates a second source of expense: repeated context, failed intermediate answers, retries, and verification.
 
-This project treats those choices as an execution problem. A workflow declares its tasks, dependencies, validation rules, and spending limit. The orchestrator selects a model, checks the response, escalates when necessary, and passes accepted artifacts to downstream agents. Every attempted call appears in a trace.
+This project treats those choices as an execution problem. A workflow declares its tasks, dependencies, validation rules, and spending limit. The orchestrator selects a model, checks the response, escalates when necessary, and passes accepted artifacts to downstream agents. The trace records provider calls and admission decisions. For example, a model skipped for insufficient budget appears in the trace without making an HTTP request.
 
 The objective is to reduce avoidable work while preserving a measurable definition of task success. The implementation does not assume that a model's confidence is a reliable correctness signal, that all tasks need multiple agents, or that selecting the cheapest model first is always the best latency tradeoff.
 
