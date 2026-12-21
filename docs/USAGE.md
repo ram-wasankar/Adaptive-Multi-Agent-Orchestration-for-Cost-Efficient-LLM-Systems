@@ -63,6 +63,8 @@ This command makes actual requests and can incur charges. Its output trace defau
 
 The example workflow has an extraction agent and a dependent summary agent. Its extraction validator requires an exact, case-sensitive string after trimming surrounding whitespace. The summary validator checks JSON shape only: it demonstrates integration, not semantic correctness. Replace validators with checks suitable for your task.
 
+Each entry in the workflow's `tasks` array needs an `id`, `kind`, `prompt`, and `validation`. Set `dependencies` to the IDs of tasks whose outputs it needs. When omitted, `dependencies` is empty and `max_output_tokens` defaults to 256. An optional `role` sets the task's role text.
+
 ## Choose a policy
 
 `{"type": "fixed", "model": "large"}` provides a single-model baseline. `{"type": "cascade"}` orders models by estimated request cost. A calibrated policy uses held-out development observations:
