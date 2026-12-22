@@ -48,7 +48,7 @@ The context control uses two interleaved six-step chains and approximately 1,100
 
 ## Audit trail
 
-`summary.json` records assumptions, per-family metrics, Python version, calibration/test SHA-256 digests, and a source digest. The source digest concatenates sorted path names and contents from `orchestration/*.py` and `evaluation/*.py`; it excludes tests and documentation. Fixture digests are based on canonical JSON representations. The fixture files preserve every scripted model response.
+The [full summary](../results/offline/summary.json) records assumptions, per-family metrics, Python version, calibration/test SHA-256 digests, and a source digest. The [CSV summary](../results/offline/summary.csv) provides one row per policy for quick comparison. Use the JSON for the Wilson intervals and per-family breakdowns. The source digest concatenates sorted path names and contents from `orchestration/*.py` and `evaluation/*.py`; it excludes tests and documentation. Fixture digests are based on canonical JSON representations. The fixture files preserve every scripted model response.
 
 The [task traces](../results/offline/traces.jsonl) contain the four policy runs for each test task. The [sensitivity traces](../results/offline/sensitivity_traces.jsonl) preserve each controlled scenario, and the [context study](../results/offline/context_study.json) includes both workflow traces. The [verification record](../results/verification.json) gives the local test outcome. Wall times vary across machines and do not participate in fixture digests.
 
