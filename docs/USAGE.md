@@ -51,7 +51,9 @@ Set these values explicitly:
 | `models[].context_window` | Actual supported combined input/output token limit |
 | `limits.budget` | Total workflow budget, or per-task budget when using the live evaluator |
 | `limits.context_chars` | Maximum serialized dependency-artifact characters, excluding the task prompt |
-| `limits.retries` | Additional retries after explicit rate-limit rejection; default 1 |
+| `limits.retries` | Additional attempts on the same model after a retryable provider error, such as HTTP 429; default 1 |
+
+Setting `limits.retries` to `0` disables repeated requests to the same model after a provider error. A rejected answer can still advance to the next eligible model in the routing policy.
 
 HTTPS is required except for loopback addresses. For authenticated endpoints, set the configured key environment variable in your execution environment. The adapter sends ordinary non-streaming Chat Completions requests with `temperature=0` and `max_tokens`; an endpoint requiring different fields needs a separate adapter.
 
