@@ -63,7 +63,7 @@ python -m orchestration.cli --config config.local.json --workflow examples/workf
 
 This command makes actual requests and can incur charges. Its output trace defaults to `results/live/run.json` with owner-only file permissions. Prompts and answer text are excluded by default; `--include-outputs` includes accepted answers. A missing network opt-in causes the CLI to exit before inference. A successful workflow returns exit code 0; a failed workflow returns 1; invalid CLI configuration returns 2.
 
-The example workflow has an extraction agent and a dependent summary agent. Its extraction validator requires an exact, case-sensitive string after trimming surrounding whitespace. The summary validator checks JSON shape only: it demonstrates integration, not semantic correctness. Replace validators with checks suitable for your task.
+The example workflow has an extraction agent and a dependent summary agent. Its extraction validator requires an exact, case-sensitive string after trimming surrounding whitespace. The summary validator requires a JSON object with all configured keys. It allows extra keys and accepts any value type, so use a custom validator if your task needs value checks.
 
 Each entry in the workflow's `tasks` array needs an `id`, `kind`, `prompt`, and `validation`. Set `dependencies` to the IDs of tasks whose outputs it needs. When omitted, `dependencies` is empty and `max_output_tokens` defaults to 256. An optional `role` sets the task's role text.
 
