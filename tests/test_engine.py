@@ -24,8 +24,10 @@ class Stub:
 
 
 def pool():
-    return [Model("small", "a", "small", "1", "2"),
-            Model("large", "b", "large", "10", "20")]
+    return [
+        Model("small", "a", "small", "1", "2"),
+        Model("large", "b", "large", "10", "20"),
+    ]
 
 
 def task(name="one", deps=()):
@@ -33,8 +35,13 @@ def task(name="one", deps=()):
 
 
 def engine(provider, router=None, **kwargs):
-    return Orchestrator(pool(), {"a": provider, "b": provider}, router or CascadeRouter(),
-                        retry_backoff=0, **kwargs)
+    return Orchestrator(
+        pool(),
+        {"a": provider, "b": provider},
+        router or CascadeRouter(),
+        retry_backoff=0,
+        **kwargs,
+    )
 
 
 class EngineTests(unittest.TestCase):
