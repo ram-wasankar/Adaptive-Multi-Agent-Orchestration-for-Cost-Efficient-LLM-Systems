@@ -20,10 +20,17 @@ def load_tasks(data):
             check = json_keys(validation["required"])
         else:
             raise ValueError("Unsupported validation type")
-        tasks.append(Task(item["id"], item["prompt"], item["kind"], check,
-                          tuple(item.get("dependencies", [])),
-                          item.get("max_output_tokens", 256),
-                          item.get("role", "Complete the task using the supplied evidence.")))
+        tasks.append(
+            Task(
+                item["id"],
+                item["prompt"],
+                item["kind"],
+                check,
+                tuple(item.get("dependencies", [])),
+                item.get("max_output_tokens", 256),
+                item.get("role", "Complete the task using the supplied evidence."),
+            )
+        )
     return tasks
 
 
