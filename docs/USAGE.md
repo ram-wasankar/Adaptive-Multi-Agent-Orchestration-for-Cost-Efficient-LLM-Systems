@@ -61,7 +61,7 @@ HTTPS is required except for loopback addresses. For authenticated endpoints, se
 python -m orchestration.cli --config config.local.json --workflow examples/workflow.json --allow-network
 ```
 
-This command makes actual requests and can incur charges. Its output trace defaults to `results/live/run.json` with owner-only file permissions. Prompts and answer text are excluded by default; `--include-outputs` includes accepted answers. A missing network opt-in causes the CLI to exit before inference. A successful workflow returns exit code 0; a failed workflow returns 1; invalid CLI configuration returns 2.
+This command makes actual requests and can incur charges. Its output trace defaults to `results/live/run.json` with owner-only file permissions. Use `--output` with a unique path to keep previous traces, since an existing file at that path is overwritten. Prompts and answer text are excluded by default; `--include-outputs` includes accepted answers. A missing network opt-in causes the CLI to exit before inference. A successful workflow returns exit code 0; a failed workflow returns 1; invalid CLI configuration returns 2.
 
 The example workflow has an extraction agent and a dependent summary agent. Its extraction validator requires an exact, case-sensitive string after trimming surrounding whitespace. The summary validator requires a JSON object with all configured keys. It allows extra keys and accepts any value type, so use a custom validator if your task needs value checks.
 
