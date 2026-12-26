@@ -10,7 +10,7 @@ The checked-in study evaluates routing and execution logic with deterministic sy
 
 The default seed is `20261026`. Calibration uses 80 tasks per family, 240 total. Test generation uses seed plus one and 100 tasks per family, 300 total. IDs include the split; calibration and test identifiers are disjoint. Families are extraction, arithmetic, and reasoning. The reasoning label represents a scripted task category, not demonstrated language-model reasoning ability.
 
-For each task/model pair, a seeded hash determines whether the scripted answer equals the programmatically generated gold answer or a deliberately wrong answer. The following values are assumptions supplied to the generator:
+For each task/model pair, a seeded hash determines whether the scripted answer equals the programmatically generated gold answer or a deliberately wrong answer. A wrong answer is the expected integer plus one, represented as text. The following values are assumptions supplied to the generator:
 
 | Model label | Extraction success probability | Arithmetic | Reasoning | Input / million | Output / million | Modeled latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
