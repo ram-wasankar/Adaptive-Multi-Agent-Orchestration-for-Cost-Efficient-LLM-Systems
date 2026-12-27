@@ -24,7 +24,7 @@ replay_dir=$(mktemp -d)
 python -m evaluation.run --out "$replay_dir" --per-family 10 --seed 20261027
 ```
 
-`--per-family` controls the number of test tasks in each task family. The context study, sensitivity study, and report use `results/offline/`.
+`--per-family` controls the number of test tasks in each task family. Calibration always uses 80 tasks per family. `--seed` sets the calibration seed, and test fixtures use that seed plus one. The context study, sensitivity study, and report use `results/offline/`.
 
 To regenerate the chart and Markdown report:
 
