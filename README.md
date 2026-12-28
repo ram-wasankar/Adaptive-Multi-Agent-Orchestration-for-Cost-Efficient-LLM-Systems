@@ -21,6 +21,11 @@ Requires Python 3.11+. From the repository root:
 
 ```sh
 python -m unittest discover -s tests -v
+```
+
+To rerun the experiments, first back up any local results in `results/offline/`. The commands below can overwrite them.
+
+```sh
 python -m evaluation.run
 python -m evaluation.context_study
 python -m evaluation.sensitivity
