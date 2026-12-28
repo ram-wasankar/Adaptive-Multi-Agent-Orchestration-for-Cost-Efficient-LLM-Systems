@@ -44,7 +44,7 @@ print(run.to_dict())
 
 The entire graph is validated before requests begin. Stable topological ordering follows input order within each ready group. Execution is sequential, including independent tasks. Each run starts a fresh ledger and artifact map. Do not mutate an engine's configuration concurrently with a run; there is no concurrency or distributed coordination contract.
 
-A router returns an ordered subset of configured models without duplicates. The executor checks combined estimated context and output allowance, then estimated affordability, before each call. Ranking and admission are separate: the first ranked model can be skipped. Responses that fail validation still consume reported cost. The first accepted answer becomes the task artifact.
+A router returns an ordered subset of configured models without duplicates. The executor checks combined estimated context and output allowance, then estimated affordability, before each call. Ranking and admission are separate: the first ranked model can be skipped. The cascade ranks models by estimated cost for the input and requested output allowance, breaking ties by model name. Responses that fail validation still consume reported cost. The first accepted answer becomes the task artifact.
 
 The calibrated router estimates success as `(wins + 1) / (observations + 2)` for each task family and model. It ranks the cheapest model that meets the reliability threshold first, or uses the configured fallback when none qualifies. It ranks the remaining models by estimated success, then estimated cost and name. For an unseen task family, it returns the fallback alone.
 
