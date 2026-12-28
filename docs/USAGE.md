@@ -87,7 +87,7 @@ Each pair is `[successful_calibration_tasks, total_calibration_tasks]`. These ex
 
 ## Evaluate a real endpoint
 
-The live evaluator accepts JSON Lines with `id`, `prompt`, `kind`, `expected`, and optional `max_output_tokens`. It runs one configured policy with exact-match grading. Gold answers are used by the validator, not sent to the model.
+The live evaluator accepts JSON Lines with `id`, `prompt`, `kind`, `expected`, and optional `max_output_tokens`, which defaults to 128. Supply at least one task and use a unique `id` for each row. The evaluator runs one configured policy with exact-match grading. Gold answers are used by the validator, not sent to the model.
 
 ```bash
 python -m evaluation.live --config config.local.json --dataset examples/smoke_dataset.jsonl --total-budget 0.10 --allow-network
