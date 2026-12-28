@@ -33,4 +33,8 @@ python -m evaluation.sensitivity
 
 These commands use the standard library and do not call live model endpoints. The three experiment commands write to `results/offline/` by default and can overwrite recorded artifacts. To regenerate the chart and Markdown report, install Matplotlib as described in the usage guide and run `python -m evaluation.report`. To try a live endpoint, start with the [example configuration](examples/config.example.json) and [two-task workflow](examples/workflow.json). The [usage guide](docs/USAGE.md) shows how to configure and run them.
 
-The [case study](CASE_STUDY.md) explains the design and tradeoffs. The [evaluation protocol](docs/EVALUATION.md) describes how the fixtures were made, and the [results](results/offline/RESULTS.md) include the full comparison and ablations. Follow an individual task through the [raw traces](results/offline/traces.jsonl).
+The [case study](CASE_STUDY.md) explains the design and tradeoffs. The [evaluation protocol](docs/EVALUATION.md) describes how the fixtures were made, and the [results](results/offline/RESULTS.md) include the full comparison and ablations. Preview the first [trace](results/offline/traces.jsonl) without loading the entire file:
+
+```sh
+head -n 1 results/offline/traces.jsonl | python -m json.tool
+```
