@@ -47,6 +47,8 @@ python -m evaluation.report
 
 To try a live endpoint, start with the [example configuration](examples/config.example.json) and [two-task workflow](examples/workflow.json). The [usage guide](docs/USAGE.md) shows how to configure and run them.
 
+### Inspect the offline results
+
 The [case study](CASE_STUDY.md) explains the design and tradeoffs. The [evaluation protocol](docs/EVALUATION.md) describes how the fixtures were made, and the [results](results/offline/RESULTS.md) include the full comparison and ablations. Preview the first [trace](results/offline/traces.jsonl) without loading the entire file:
 
 ```sh
