@@ -6,12 +6,12 @@ Run a workflow over a set of model endpoints, validate each response, and try an
 
 The test set contains 300 synthetic extraction, arithmetic, and reasoning tasks. Model outputs and prices are scripted, and responses are checked against known answers. The engine also supports live endpoints, but the results below are from offline replay.
 
-| Policy | Exact matches | Model calls | Modeled cost |
-| --- | ---: | ---: | ---: |
-| Always small | 157 / 300 | 300 | 0.0017965 |
-| Always large | 291 / 300 | 300 | 0.0269475 |
-| Cheap-first cascade | 299 / 300 | 474 | 0.0083838 |
-| Calibrated routing | 299 / 300 | 322 | 0.0137054 |
+| Policy | Exact matches | Calls per task | Model calls | Modeled cost |
+| --- | ---: | ---: | ---: | ---: |
+| Always small | 157 / 300 | 1.00 | 300 | 0.0017965 |
+| Always large | 291 / 300 | 1.00 | 300 | 0.0269475 |
+| Cheap-first cascade | 299 / 300 | 1.58 | 474 | 0.0083838 |
+| Calibrated routing | 299 / 300 | 1.07 | 322 | 0.0137054 |
 
 Calibrated routing spent 49.14% less than always-large in the replay. The cheap-first cascade reached the same number of exact matches at a lower modeled cost, with 152 more calls (474 versus 322). The totals count every model call, so a policy can exceed 300 calls on 300 tasks.
 
