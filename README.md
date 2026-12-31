@@ -13,7 +13,7 @@ The test set contains 300 synthetic extraction, arithmetic, and reasoning tasks.
 | Cheap-first cascade | 299 / 300 | 474 | 0.0083838 |
 | Calibrated routing | 299 / 300 | 322 | 0.0137054 |
 
-Calibrated routing spent 49.14% less than always-large in the replay. The cheap-first cascade reached the same number of exact matches at a lower modeled cost, with 152 more calls.
+Calibrated routing spent 49.14% less than always-large in the replay. The cheap-first cascade reached the same number of exact matches at a lower modeled cost, with 152 more calls (474 versus 322). The totals count every model call, so a policy can exceed 300 calls on 300 tasks.
 
 In a separate 12-task workflow, passing only direct dependencies reduced transmitted context from 80,765 to 12,230 characters (84.9% less).
 
