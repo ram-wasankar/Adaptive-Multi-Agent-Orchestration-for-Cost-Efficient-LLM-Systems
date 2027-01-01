@@ -60,6 +60,7 @@ class ReplayProvider:
 
     def complete(self, model, task, messages):
         text = self.rows[task.id]["responses"][model.name]
+        # Replay estimates input tokens from UTF-8 bytes and output tokens from characters.
         tokens = 16 + sum((len(m["content"].encode()) + 3) // 4 for m in messages)
         return Completion(text, tokens, max(1, (len(text) + 3) // 4), LATENCY_MS[model.name])
 
