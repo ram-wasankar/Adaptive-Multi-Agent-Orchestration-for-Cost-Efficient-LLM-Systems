@@ -17,9 +17,11 @@ LATENCY_MS = {"small": 80, "medium": 180, "large": 450}
 
 
 def models():
-    return [Model("small", "replay_a", "synthetic-small", Decimal("0.10"), Decimal("0.20")),
-            Model("medium", "replay_a", "synthetic-medium", Decimal("0.40"), Decimal("0.80")),
-            Model("large", "replay_b", "synthetic-large", Decimal("1.50"), Decimal("3.00"))]
+    return [
+        Model("small", "replay_a", "synthetic-small", Decimal("0.10"), Decimal("0.20")),
+        Model("medium", "replay_a", "synthetic-medium", Decimal("0.40"), Decimal("0.80")),
+        Model("large", "replay_b", "synthetic-large", Decimal("1.50"), Decimal("3.00")),
+    ]
 
 
 def make_dataset(split: str, per_family: int, seed: int):
